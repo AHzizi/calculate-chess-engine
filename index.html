@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)https://chess-bot.com/online_calculator/next_best_move.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>ChessBot - Next best move calculator online</title>
+<meta name="description" content="Analyze any chess position with the Stockfish - strongest chess engine. This online calculator allow you to set up chessboard in real-time and get next best move in a few seconds.">
+<meta name="keywords" content="chess, cheat, next, best, move, calculator, online, stockfish, engine, analyze, position, setup, constructor">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script type="text/javascript" async="" src="./assets/watch.js"></script><script src="./assets/jscookmenu.min.js"></script>
+<link href="./assets/jquery-ui.min.css" rel="stylesheet">
+<link href="./assets/ChessBotWebsite.css" rel="stylesheet">
+<link href="./assets/next_best_move.css" rel="stylesheet">
+<script src="./assets/jquery-1.12.4.min.js"></script>
+<script src="./assets/jquery-ui.min.js"></script>
+<script src="./assets/wwb12.min.js"></script>
+<script>
+$(document).ready(function()
+{
+   var bProgressOptions =
+   {
+      value: 50
+   };
+   $("#bProgress").progressbar(bProgressOptions);
+   var bTimerOptions =
+   {
+      value: 1
+   };
+   $("#bTimer").progressbar(bTimerOptions);
+});
+</script>
+<link rel="stylesheet" href="./assets/chessboard-1.0.0.min.css">
+<script src="./assets/chessboard-1.0.0.min.js"></script>
+<script src="./assets/chess.js"></script>
+<script src="./assets/stockfish.js"></script>
+<script src="./assets/stockfish.asm.js"></script>
+</head>
+<body>
+<!-- Yandex.Metrika counter -->
+<script>
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter33492873 = new Ya.Metrika({
+                    id:33492873,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true,
+                    webvisor:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/33492873" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async="" src="./assets/js"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-149406315-1');
+</script>
+<div id="container">
+<div id="wb_Image2">
+<a href="https://chess-bot.com/index.html"><img src="./assets/1-75-64.png" id="Image2" alt=""></a></div>
+<!-- Chess Board -->
+
+<div id="myBoard" style=""><div class="chessboard-63f37"><div class="spare-pieces-7492f spare-pieces-top-4028b" style="padding-left: 51px;"><img src="./assets/bK.png" id="bK-6e09-b6a7-c5b4-8bab-85ae-5361-b166-061b" alt="" class="piece-417db" data-piece="bK" style="width:49px;height:49px;"><img src="./assets/bQ.png" id="bQ-6813-a27f-4a03-1dcd-ae4a-43df-55f4-7358" alt="" class="piece-417db" data-piece="bQ" style="width:49px;height:49px;"><img src="./assets/bR.png" id="bR-0421-f652-cd86-0211-5073-16aa-c3f1-ed56" alt="" class="piece-417db" data-piece="bR" style="width:49px;height:49px;"><img src="./assets/bB.png" id="bB-bad8-25dc-f379-d490-8f13-b07c-e255-4060" alt="" class="piece-417db" data-piece="bB" style="width:49px;height:49px;"><img src="./assets/bN.png" id="bN-21dc-9f1a-dbb7-d967-61dd-959d-1f17-36ec" alt="" class="piece-417db" data-piece="bN" style="width:49px;height:49px;"><img src="./assets/bP.png" id="bP-df8e-68ff-9809-44c3-ec76-1e2b-d1d4-8cf9" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="board-b72b1" style="width: 392px;"><div class="row-5277c"><div class="square-55d63 white-1e1d7 square-a8" style="width:49px;height:49px;" id="a8-b7a8-1a5e-db47-b9a4-b4ea-156f-90cb-0264" data-square="a8"><div class="notation-322f9 numeric-fc462">8</div><img src="./assets/bR.png" alt="" class="piece-417db" data-piece="bR" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-b8" style="width:49px;height:49px;" id="b8-23c6-1684-9c3f-6685-9e54-a0b0-08b7-4864" data-square="b8"><img src="./assets/bN.png" alt="" class="piece-417db" data-piece="bN" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-c8" style="width:49px;height:49px;" id="c8-00a5-7bc3-5f93-ff71-36c8-766a-6189-c9f0" data-square="c8"><img src="./assets/bB.png" alt="" class="piece-417db" data-piece="bB" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-d8" style="width:49px;height:49px;" id="d8-0475-009b-01a0-9e49-06b2-6536-6a06-5c56" data-square="d8"><img src="./assets/bQ.png" alt="" class="piece-417db" data-piece="bQ" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-e8" style="width:49px;height:49px;" id="e8-5033-9b22-5d7d-7a16-602e-fa4d-4168-6cf8" data-square="e8"><img src="./assets/bK.png" alt="" class="piece-417db" data-piece="bK" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-f8" style="width:49px;height:49px;" id="f8-5a82-4983-c2bc-f6e2-7f2f-819c-0465-1758" data-square="f8"><img src="./assets/bB.png" alt="" class="piece-417db" data-piece="bB" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-g8" style="width:49px;height:49px;" id="g8-fe3a-5162-80a8-e281-dadb-b445-4902-a2e9" data-square="g8"><img src="./assets/bN.png" alt="" class="piece-417db" data-piece="bN" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-h8" style="width:49px;height:49px;" id="h8-3e07-1f74-9f15-9f75-841b-0c9e-b3ff-998f" data-square="h8"><img src="./assets/bR.png" alt="" class="piece-417db" data-piece="bR" style="width:49px;height:49px;"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 black-3c85d square-a7" style="width:49px;height:49px;" id="a7-3c93-da53-0b04-bf38-da57-db87-3704-f89b" data-square="a7"><div class="notation-322f9 numeric-fc462">7</div><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-b7" style="width:49px;height:49px;" id="b7-d8e3-a030-4533-d0ca-3eb7-3b73-d056-1fc2" data-square="b7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-c7" style="width:49px;height:49px;" id="c7-0a4b-2f2c-e084-3f1e-8494-6b92-76a6-dc9b" data-square="c7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-d7" style="width:49px;height:49px;" id="d7-76b9-cc5f-adb6-63f2-1d49-ddab-d2f0-dd42" data-square="d7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-e7" style="width:49px;height:49px;" id="e7-f421-042b-7df7-b2ad-8fd9-bde4-3c58-2321" data-square="e7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-f7" style="width:49px;height:49px;" id="f7-160b-845a-6db6-37e7-de95-00db-5668-53b4" data-square="f7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-g7" style="width:49px;height:49px;" id="g7-bc2a-2d74-d0f7-3be2-38a0-4834-f971-dad0" data-square="g7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-h7" style="width:49px;height:49px;" id="h7-2217-ca1c-f009-d837-1a64-585c-81ac-3958" data-square="h7"><img src="./assets/bP.png" alt="" class="piece-417db" data-piece="bP" style="width:49px;height:49px;"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 white-1e1d7 square-a6" style="width:49px;height:49px;" id="a6-1e85-f368-438c-b82a-8ae1-f950-f44c-9989" data-square="a6"><div class="notation-322f9 numeric-fc462">6</div></div><div class="square-55d63 black-3c85d square-b6" style="width:49px;height:49px;" id="b6-983f-e0f5-7041-01a7-d238-f8dc-ef90-272f" data-square="b6"></div><div class="square-55d63 white-1e1d7 square-c6" style="width:49px;height:49px;" id="c6-3a28-457f-ba3d-ddca-fab9-ebe9-2484-1990" data-square="c6"></div><div class="square-55d63 black-3c85d square-d6" style="width:49px;height:49px;" id="d6-4b0d-1764-0ae4-5dac-0417-ba8e-cff2-8dbe" data-square="d6"></div><div class="square-55d63 white-1e1d7 square-e6" style="width:49px;height:49px;" id="e6-602c-50d6-e647-44ae-595b-e569-1125-db05" data-square="e6"></div><div class="square-55d63 black-3c85d square-f6" style="width:49px;height:49px;" id="f6-0607-f154-a49a-f9b1-2b6e-807a-c9a7-a7e6" data-square="f6"></div><div class="square-55d63 white-1e1d7 square-g6" style="width:49px;height:49px;" id="g6-789e-3abc-2fa9-8a91-2158-651e-f596-11d2" data-square="g6"></div><div class="square-55d63 black-3c85d square-h6" style="width:49px;height:49px;" id="h6-5da3-6b88-0785-ed30-388b-976a-fae1-ef13" data-square="h6"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 black-3c85d square-a5" style="width:49px;height:49px;" id="a5-15a1-f99a-7c30-3abe-5ea5-affd-8d00-f273" data-square="a5"><div class="notation-322f9 numeric-fc462">5</div></div><div class="square-55d63 white-1e1d7 square-b5" style="width:49px;height:49px;" id="b5-8694-b348-211a-fa92-dcd1-103a-69e8-8469" data-square="b5"></div><div class="square-55d63 black-3c85d square-c5" style="width:49px;height:49px;" id="c5-1f4a-5888-40b0-7010-57ee-4510-ee9e-b724" data-square="c5"></div><div class="square-55d63 white-1e1d7 square-d5" style="width:49px;height:49px;" id="d5-1d69-f854-9c0a-3043-e7eb-3ec6-485e-cd2b" data-square="d5"></div><div class="square-55d63 black-3c85d square-e5" style="width:49px;height:49px;" id="e5-a0a4-c161-f0f9-9c0e-c5f2-5b3e-c55f-196e" data-square="e5"></div><div class="square-55d63 white-1e1d7 square-f5" style="width:49px;height:49px;" id="f5-030c-a1dc-cee7-a8ee-5f13-939d-7bef-1c8b" data-square="f5"></div><div class="square-55d63 black-3c85d square-g5" style="width:49px;height:49px;" id="g5-07a7-479d-d939-e798-ef57-b92e-64e8-ac84" data-square="g5"></div><div class="square-55d63 white-1e1d7 square-h5" style="width:49px;height:49px;" id="h5-2a78-a63b-b93c-aebd-6774-cf24-ad7a-aab8" data-square="h5"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 white-1e1d7 square-a4" style="width:49px;height:49px;" id="a4-993b-5093-684f-2f7e-7c89-754b-65fc-cc30" data-square="a4"><div class="notation-322f9 numeric-fc462">4</div></div><div class="square-55d63 black-3c85d square-b4" style="width:49px;height:49px;" id="b4-697a-2ed8-f17b-4dcc-0bd1-f810-4c71-4987" data-square="b4"></div><div class="square-55d63 white-1e1d7 square-c4" style="width:49px;height:49px;" id="c4-0a72-4481-fe14-a853-b37b-8cb6-80bb-085c" data-square="c4"></div><div class="square-55d63 black-3c85d square-d4" style="width:49px;height:49px;" id="d4-1b7e-b07b-d2a0-3180-807e-e8d9-400f-afb1" data-square="d4"></div><div class="square-55d63 white-1e1d7 square-e4" style="width:49px;height:49px;" id="e4-8f17-4f90-04e5-8a65-65bc-73cc-8022-5799" data-square="e4"></div><div class="square-55d63 black-3c85d square-f4" style="width:49px;height:49px;" id="f4-35b8-4b81-5f7c-a2a4-3661-7f73-d5a9-6597" data-square="f4"></div><div class="square-55d63 white-1e1d7 square-g4" style="width:49px;height:49px;" id="g4-dd50-7105-25b8-274e-2887-f9e6-8e2d-5730" data-square="g4"></div><div class="square-55d63 black-3c85d square-h4" style="width:49px;height:49px;" id="h4-f613-d246-5e0f-edf8-9b9f-a1a1-a68b-2f54" data-square="h4"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 black-3c85d square-a3" style="width:49px;height:49px;" id="a3-18b0-241a-860d-1a20-e9ad-8ffb-caf3-9420" data-square="a3"><div class="notation-322f9 numeric-fc462">3</div></div><div class="square-55d63 white-1e1d7 square-b3" style="width:49px;height:49px;" id="b3-ef35-4d80-bbd4-fcc7-ea50-9cb8-e3aa-dd4d" data-square="b3"></div><div class="square-55d63 black-3c85d square-c3" style="width:49px;height:49px;" id="c3-745c-1e31-cb2e-25f5-b455-9163-8dd6-49fd" data-square="c3"></div><div class="square-55d63 white-1e1d7 square-d3" style="width:49px;height:49px;" id="d3-a95d-ac44-1e32-c3b4-a313-979c-a081-7ed0" data-square="d3"></div><div class="square-55d63 black-3c85d square-e3" style="width:49px;height:49px;" id="e3-719f-bc38-411e-c51d-77e8-2efe-79fa-b62f" data-square="e3"></div><div class="square-55d63 white-1e1d7 square-f3" style="width:49px;height:49px;" id="f3-a024-6fae-37f1-2659-2d17-55a3-9876-80ff" data-square="f3"></div><div class="square-55d63 black-3c85d square-g3" style="width:49px;height:49px;" id="g3-2367-e730-6310-e56b-c808-98d9-105f-4d92" data-square="g3"></div><div class="square-55d63 white-1e1d7 square-h3" style="width:49px;height:49px;" id="h3-ab40-326d-ba90-3135-868e-39fa-254e-a1b3" data-square="h3"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 white-1e1d7 square-a2" style="width:49px;height:49px;" id="a2-b11a-278c-8c3f-126a-7a44-b001-45b1-7090" data-square="a2"><div class="notation-322f9 numeric-fc462">2</div><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-b2" style="width:49px;height:49px;" id="b2-5f72-1b7c-8d25-9c6e-01b0-73c5-20c1-a2fc" data-square="b2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-c2" style="width:49px;height:49px;" id="c2-4d07-b47a-235d-460b-b5b3-713e-c6c3-8b43" data-square="c2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-d2" style="width:49px;height:49px;" id="d2-be52-d2d8-09f2-f04b-ec0d-fcb6-ab9a-a8e1" data-square="d2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-e2" style="width:49px;height:49px;" id="e2-5cba-1586-0106-94bc-459a-8631-a3cd-1bbd" data-square="e2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-f2" style="width:49px;height:49px;" id="f2-c707-d2da-773d-f281-221f-b905-220d-2c9f" data-square="f2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-g2" style="width:49px;height:49px;" id="g2-9d40-4c2e-1e78-f932-a862-6b7a-4c49-98cb" data-square="g2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-h2" style="width:49px;height:49px;" id="h2-536d-9e80-e32e-3b4e-8add-1a50-f200-7285" data-square="h2"><img src="./assets/wP.png" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div><div class="clearfix-7da63"></div></div><div class="row-5277c"><div class="square-55d63 black-3c85d square-a1" style="width:49px;height:49px;" id="a1-963f-a276-b011-768e-e56c-c10e-75af-5db7" data-square="a1"><div class="notation-322f9 alpha-d2270">a</div><div class="notation-322f9 numeric-fc462">1</div><img src="./assets/wR.png" alt="" class="piece-417db" data-piece="wR" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-b1" style="width:49px;height:49px;" id="b1-9cdb-280d-7bf1-7ebe-cfdd-3954-0d95-b590" data-square="b1"><div class="notation-322f9 alpha-d2270">b</div><img src="./assets/wN.png" alt="" class="piece-417db" data-piece="wN" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-c1" style="width:49px;height:49px;" id="c1-4d50-fd20-7703-2ea8-3ac1-7eaf-4f92-8713" data-square="c1"><div class="notation-322f9 alpha-d2270">c</div><img src="./assets/wB.png" alt="" class="piece-417db" data-piece="wB" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-d1" style="width:49px;height:49px;" id="d1-727e-156a-f94e-e46c-90f8-0ddc-5dc7-7296" data-square="d1"><div class="notation-322f9 alpha-d2270">d</div><img src="./assets/wQ.png" alt="" class="piece-417db" data-piece="wQ" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-e1" style="width:49px;height:49px;" id="e1-29cf-ccd2-6810-ba19-fd36-368c-fc18-2b68" data-square="e1"><div class="notation-322f9 alpha-d2270">e</div><img src="./assets/wK.png" alt="" class="piece-417db" data-piece="wK" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-f1" style="width:49px;height:49px;" id="f1-f1b6-e471-1e59-dcaf-f61f-dac1-203b-ca73" data-square="f1"><div class="notation-322f9 alpha-d2270">f</div><img src="./assets/wB.png" alt="" class="piece-417db" data-piece="wB" style="width:49px;height:49px;"></div><div class="square-55d63 black-3c85d square-g1" style="width:49px;height:49px;" id="g1-b5ae-3c43-5d5c-71dc-223b-7e35-1731-fc5b" data-square="g1"><div class="notation-322f9 alpha-d2270">g</div><img src="./assets/wN.png" alt="" class="piece-417db" data-piece="wN" style="width:49px;height:49px;"></div><div class="square-55d63 white-1e1d7 square-h1" style="width:49px;height:49px;" id="h1-dd57-9ca2-66eb-1f37-4750-f5b1-9880-bfcc" data-square="h1"><div class="notation-322f9 alpha-d2270">h</div><img src="./assets/wR.png" alt="" class="piece-417db" data-piece="wR" style="width:49px;height:49px;"></div><div class="clearfix-7da63"></div></div></div><div class="spare-pieces-7492f spare-pieces-bottom-ae20f" style="padding-left: 51px;"><img src="./assets/wK.png" id="wK-2c9e-02f3-45f5-77b2-92af-73de-3b8b-8c04" alt="" class="piece-417db" data-piece="wK" style="width:49px;height:49px;"><img src="./assets/wQ.png" id="wQ-c811-d743-8ed0-58ca-722a-1b00-b885-543c" alt="" class="piece-417db" data-piece="wQ" style="width:49px;height:49px;"><img src="./assets/wR.png" id="wR-9de5-71d3-829e-9154-7174-3eb8-9270-d7e5" alt="" class="piece-417db" data-piece="wR" style="width:49px;height:49px;"><img src="./assets/wB.png" id="wB-510d-e63a-b219-c292-80ab-0162-8ed3-fef5" alt="" class="piece-417db" data-piece="wB" style="width:49px;height:49px;"><img src="./assets/wN.png" id="wN-6d97-5dfd-d271-22bb-17ed-068d-da33-bd14" alt="" class="piece-417db" data-piece="wN" style="width:49px;height:49px;"><img src="./assets/wP.png" id="wP-b883-0076-4efa-ceb4-e150-8449-f323-3102" alt="" class="piece-417db" data-piece="wP" style="width:49px;height:49px;"></div></div></div>
+
+<script>
+(function( $ ) {
+    $.fn.animate_progressbar = function(value,duration,easing,complete) {
+        if (value == null)value = 0;
+        if (duration == null)duration = 1000;
+        if (easing == null)easing = 'swing';
+        if (complete == null)complete = function(){};
+        var progress = this.find('.ui-progressbar-value');
+        progress.stop(true).animate({
+            width: value + '%'
+        },duration,easing,function(){
+            if(value>=99.5){
+                progress.addClass('ui-corner-right');
+            } else {
+                progress.removeClass('ui-corner-right');
+            }
+            complete();
+        });
+    }
+})( jQuery );
+
+var board = null
+var $board = $('#myBoard')
+var $fen = $('#fen')
+var squareClass = 'square-55d63'
+var cur_prog;
+var chess = new Chess()
+
+function SetProgress (progress) {
+
+cur_prog = progress;
+
+$('#bProgress').animate_progressbar(progress);
+
+}
+
+function DoTimer(val,time) {
+
+$('#bTimer').animate_progressbar(val,time);
+
+}
+
+function removeHighlights () {
+
+  $board.find('.' + squareClass).removeClass('highlight-from');
+  $board.find('.' + squareClass).removeClass('highlight-to');
+}
+
+function SideToMove () {
+
+var Side = ' w';
+var radioValue = $("input[name='rSide']:checked"). val();
+if (radioValue == 1) { Side = ' w' }; 
+if (radioValue == 2) { Side = ' b' };
+
+var Castling = '';
+
+if ($('#cWK').prop('checked')) {Castling = Castling + 'K'};
+if ($('#cWQ').prop('checked')) {Castling = Castling + 'Q'};
+if ($('#cBK').prop('checked')) {Castling = Castling + 'k'};
+if ($('#cBQ').prop('checked')) {Castling = Castling + 'q'};
+
+if (Castling != "")
+{
+return Side + ' ' + Castling;
+} else
+{
+return Side + ' - ';
+}
+
+}
+
+function updateStatus () {
+
+  $('input[name=fen]').val(board.fen() + SideToMove());
+  
+  removeHighlights();
+  
+  chess.load(board.fen() + SideToMove() + ' - 0 1');
+  
+}
+
+function ClearBoxes ()
+{
+
+ $("#bBest").val("");
+ $("#bScore").val("");
+ $("#bDepth").val("");
+ $("#bPV").val("");
+ 
+}
+
+function preventScroll(e) {
+    e.preventDefault();
+    e.stopPropagation();
+}
+
+function onDrop (source, target, piece, newPos, oldPos, orientation) {
+
+   if (piece == "wR" && source == "h1") {$('#cWK').prop('checked',false);}
+   if (piece == "wR" && source == "a1") {$('#cWQ').prop('checked',false);}
+   if (piece == "bR" && source == "h8") {$('#cBK').prop('checked',false);}
+   if (piece == "bR" && source == "a8") {$('#cBQ').prop('checked',false);}
+   
+   if (piece == "wK") 
+   {
+   
+   var h1 = chess.get('h1');
+   var a1 = chess.get('a1');
+   
+   $('#cWK').prop('checked',false);
+   $('#cWQ').prop('checked',false);
+   
+   if (source == 'e1' && target == 'g1' && h1.type == 'r' && h1.color == 'w' ) {board.move('h1-f1')}
+   if (source == 'e1' && target == 'c1' && a1.type == 'r' && a1.color == 'w' ) {board.move('a1-d1')}
+   
+   }
+   
+   if (piece == "bK") 
+   {
+   
+   var h8 = chess.get('h8');
+   var a8 = chess.get('a8');
+   
+   $('#cBK').prop('checked',false);
+   $('#cBQ').prop('checked',false);
+   
+   if (source == 'e8' && target == 'g8' && h8.type == 'r' && h8.color == 'b' ) {board.move('h8-f8')}
+   if (source == 'e8' && target == 'c8' && a8.type == 'r' && a8.color == 'b' ) {board.move('a8-d8')}
+   
+   }
+   
+
+   var col = piece.substr(0,1);
+   
+   if (target != "offboard") {
+   if (col == "w") { $('#rBlack').prop('checked',true) } else
+   { $('#rWhite').prop('checked',true) };
+   }
+   
+   $('input[name=fen]').val(Chessboard.objToFen(newPos)+ SideToMove());
+
+   removeHighlights();
+
+   chess.load(Chessboard.objToFen(newPos) + SideToMove() + ' - 0 1');
+   
+   // Hapus listener di onMoveEnd, jadi tidak perlu di sini.
+   // document.removeEventListener('touchmove', preventScroll); 
+   // Pastikan baris ini DIHAPUS dari onDrop jika Anda menambahkannya ke onMoveEnd.
+}
+
+
+
+function onDragStart (source, piece, position, orientation) {
+
+// Hanya tambahkan listener jika ini adalah touch event
+document.addEventListener('touchmove', preventScroll, { passive: false });
+
+return true;
+
+}
+
+
+
+
+function onMoveEnd (oldPos, newPos) {
+
+$('input[name=fen]').val(Chessboard.objToFen(newPos)+ SideToMove())
+
+removeHighlights()
+
+document.removeEventListener('touchmove', preventScroll); // <-- PERBAIKAN: Hapus listener di sini
+}
+
+function onMouseoverSquare (square, piece, boardPos, orientation) {
+
+   if (piece == "wP" && square.substr(1,1) == '8')
+   {
+   
+   boardPos[square] = "wQ";
+   board.position(Chessboard.objToFen(boardPos),false);
+   $('input[name=fen]').val(Chessboard.objToFen(boardPos)+ SideToMove());
+   chess.load(Chessboard.objToFen(boardPos) + SideToMove() + ' - 0 1');
+   updateStatus();
+
+   }
+
+   if (piece == "bP" && square.substr(1,1) == '1')
+   {
+   
+   boardPos[square] = "bQ";
+   board.position(Chessboard.objToFen(boardPos),false);
+   $('input[name=fen]').val(Chessboard.objToFen(boardPos)+ SideToMove());
+   chess.load(Chessboard.objToFen(boardPos) + SideToMove() + ' - 0 1');
+   updateStatus();
+
+   }
+
+}
+
+var config = {
+  draggable: true,
+  position: 'start',
+  dropOffBoard: 'trash',
+  onDrop: onDrop,
+  onMoveEnd: onMoveEnd,
+  onDragStart: onDragStart,
+  sparePieces: true,
+  onMouseoverSquare: onMouseoverSquare
+}
+board = Chessboard('myBoard', config)
+
+updateStatus();
+
+function ChangeTerm () {
+
+if (board.orientation() == "white") {
+
+$('#bProgress .ui-widget-header').css('background-color','#FFFFFF');
+
+$('#bProgress, ui-widget-content').css('background-color','#333333');
+
+
+} else
+
+{
+
+$('#bProgress .ui-widget-header').css('background-color','#333333');
+
+$('#bProgress, ui-widget-content').css('background-color','#FFFFFF');
+
+}
+
+}
+
+
+
+// stockfish
+
+var wait_for_script;
+
+      
+      /// We can load Stockfish.js via Web Workers or directly via a <script> tag.
+      /// Web Workers are better since they don't block the UI, but they are not always avaiable.
+      (function fix_workers()
+      {
+        var script_tag;
+        /// Does the environment support web workers?  If not, include stockfish.js directly.
+        ///NOTE: Since web workers don't work when a page is loaded from the local system, we have to fake it there too. (Take that security measures!)
+        if (!Worker || (location && location.protocol === "file:")) {
+          var script_tag  = document.createElement("script");
+          script_tag.type ="text/javascript";
+          script_tag.src  = "stockfish.asm.js";
+          script_tag.onload = init;
+          document.getElementsByTagName("head")[0].appendChild(script_tag);
+          wait_for_script = true;
+          setTimeout(function ()
+          {
+            ///console.warn("Loading this example from the file: protocol will load the slower asm.js engine.\nRun server.js and then load http://localhost:8080/ for the WASM engine.");
+          }, 3000);
+        }
+      }());
+      
+      function init()
+      {
+
+
+       var evaler = typeof STOCKFISH === "function" ? STOCKFISH() : new Worker(options.stockfishjs || 'stockfish.js');
+
+       evaler.onmessage = function(event) {
+        var line;
+        
+        if (event && typeof event === "object") {
+            line = event.data;
+        } else {
+            line = event;
+        }
+        
+        console.log("evaler: " + line);
+        
+        /// ------- show score -------- ///
+        
+        var cp_index = line.indexOf("cp");
+        var nodes_index = line.indexOf("nodes");
+        var upper_index = line.indexOf("upperbound");
+        var mate_index = line.indexOf("mate");
+        if (cp_index >= 0 || mate_index >= 0)
+        {
+        
+        if (upper_index >= 0) {var score = line.substr(cp_index+3,upper_index-cp_index-3);} else {
+        var score = line.substr(cp_index+3,nodes_index-cp_index-3); }
+        
+        /// check if mate  
+        
+        if (mate_index >= 0) 
+        {
+        
+         var moves_to_mate = line.substr(mate_index+5,nodes_index-mate_index-5);
+         if ($("input[name='rSide']:checked"). val() == 2) 
+         {
+          moves_to_mate = -moves_to_mate;
+         }
+
+         if (moves_to_mate > 0) {$("#bScore").val("+M"+Math.abs(moves_to_mate));  if (board.orientation() == "white") {SetProgress(100)} else {SetProgress(0.1)} };
+         if (moves_to_mate == 0) {$("#bScore").val("M0"); SetProgress(50)};
+         if (moves_to_mate < 0) {$("#bScore").val("-M"+Math.abs(moves_to_mate)); if (board.orientation() == "white") {SetProgress(0.1)} else {SetProgress(100)}};
+        
+        }
+        else
+        {
+        
+        if ($("input[name='rSide']:checked"). val() == 2) 
+        {
+         score = -score;
+        }
+        
+        score = score / 100;
+        
+        if (board.orientation() == "white") {
+        SetProgress(50 + score*5); } else
+        { SetProgress(50 - score*5); }
+       
+        if (score > 0) {$("#bScore").val("+"+score)} else {$("#bScore").val(score)};
+        
+        }
+        }
+        
+        /// ------- end of show score -------- ///
+        
+        
+        /// -------- show depth --------- ///
+        
+        
+        var depth_index = line.indexOf("depth");
+        var seldepth_index = line.indexOf("seldepth");
+        if (depth_index >= 0)
+        {
+        
+        var depth = line.substr(depth_index+6,seldepth_index-depth_index-6);
+        
+        $("#bDepth").val(depth);
+        
+        }
+        
+        /// -------- end of show depth --------- ///
+        
+        /// -------- show PV --------- ///
+        var bmc_index = line.indexOf("bmc");
+        var multipv_index = line.indexOf("multipv");
+        var multipv;
+        
+        if (multipv_index >= 0) {
+        
+        multipv = line.substr(multipv_index+8,bmc_index-multipv_index-8);
+        
+        bmc_index = multipv.indexOf("bmc");
+        
+        var pv_index = multipv.indexOf("pv");
+        
+        if (pv_index >= 0)
+        {
+        
+        var pv = multipv.substr(pv_index+3,multipv.length-3);
+        
+        $("#bPV").val(pv);
+        
+        }
+        }
+        /// -------- end of showing PV --------- ///
+        
+	    var res = line.substr(0, 8);       
+        
+        if (res === "bestmove") {
+
+	    var bestmove = line.substr(9,4); 
+	    var out = [bestmove.slice(0, 2), "-", bestmove.slice(2)].join('');
+	   
+	    ///console.log(out); 
+	    if (out != "(n-on") {
+	    $("#bBest").val(out);
+	    } else
+	    {$("#bBest").val("-");}
+	    
+	    if ($("#bBest").val() != "") 
+	    {
+	    $("#bCalc").prop("disabled",false);
+        $("#bCalc").prop("value","Calculate position");
+        DoTimer(0.1,1);
+	    }
+	    
+        var Mode = $("input[name='rMode']:checked"). val();
+        if (Mode == 1) { 
+        
+        if (!chess.game_over())
+        {
+        removeHighlights();
+        $board.find('.square-' + bestmove.slice(0, 2)).addClass('highlight-from');
+        $board.find('.square-' + bestmove.slice(2)).addClass('highlight-to');
+        }
+        }; 
+        
+        if (Mode == 2) { 
+        
+        var h1 = chess.get('h1');
+        var a1 = chess.get('a1');
+        var h8 = chess.get('h8');
+	    var a8 = chess.get('a8');
+        var e1 = chess.get('e1'); 
+        var e8 = chess.get('e8');
+
+        if (out == "e1-g1" && e1.type == "k" && e1.color == "w" && h1.type == "r" && h1.color == "w")  {board.move("h1-f1");}
+        if (out == "e1-c1" && e1.type == "k" && e1.color == "w" && a1.type == "r" && a1.color == "w")  {board.move("a1-d1");}
+        if (out == "e8-g8" && e8.type == "k" && e8.color == "b" && h8.type == "r" && h8.color == "b")  {board.move("h8-f8");}
+        if (out == "e8-c8" && e8.type == "k" && e8.color == "b" && a8.type == "r" && a8.color == "b")  {board.move("a8-d8");}
+        
+        var figure = chess.get(out.substr(0,2));
+        
+        if (figure.type == "r" && figure.color == "w" && out.substr(0,2) == "h1")
+        {      
+        $('#cWK').prop('checked',false);
+        }
+        
+        if (figure.type == "r" && figure.color == "w" && out.substr(0,2) == "a1")
+        {      
+        $('#cWQ').prop('checked',false);
+        }
+        
+        if (figure.type == "r" && figure.color == "b" && out.substr(0,2) == "h8")
+        {      
+        $('#cBK').prop('checked',false);
+        }
+        
+        if (figure.type == "r" && figure.color == "b" && out.substr(0,2) == "a8")
+        {      
+        $('#cBQ').prop('checked',false);
+        }
+        
+        if (figure.type == "k" && figure.color == "w")
+        {      
+        $('#cWK').prop('checked',false);
+        $('#cWQ').prop('checked',false);
+        }
+        
+        if (figure.type == "k" && figure.color == "b")
+        {      
+        $('#cBK').prop('checked',false);
+        $('#cBQ').prop('checked',false);
+        }       
+        
+        if (figure.type == "p" && figure.color == "w" && out.substr(1,1) == "7") 
+        {
+        var CurrPos = Chessboard.fenToObj(board.fen());
+        CurrPos[out.substr(0,2)] = "wQ";
+        board.position(Chessboard.objToFen(CurrPos),false); 
+        }
+        
+        if (figure.type == "p" && figure.color == "b" && out.substr(1,1) == "2") 
+        {
+        var CurrPos = Chessboard.fenToObj(board.fen());
+        CurrPos[out.substr(0,2)] = "bQ";
+        board.position(Chessboard.objToFen(CurrPos),false); 
+        }
+         
+        board.move(out);
+        
+        var radioValue = $("input[name='rSide']:checked").val();
+        if (radioValue == 1) { $('#rBlack').prop('checked',true) } else
+        { $('#rWhite').prop('checked',true) };
+           
+           
+        updateStatus();     
+        
+        }; 
+	    
+	    
+	    
+	    
+	    
+
+	};
+        
+
+    }
+       
+$('#bCalc').on('click', function () {
+
+
+ removeHighlights();
+ $("#bBest").val("");
+
+if (!chess.game_over())
+{
+
+ $("#bCalc").prop("disabled",true);
+ $("#bCalc").prop("value","Thinking...");
+
+evaler.postMessage("setoption name Hash value 256");
+evaler.postMessage("position fen " + $('#fen'). val()); 
+evaler.postMessage("go movetime " + $("#bTime").val()*1000);
+DoTimer(100,$("#bTime").val()*1000);
+}
+  });
+
+      }
+      
+      /// If we load Stockfish.js via a <script> tag, we need to wait until it loads.
+    ///  if (!wait_for_script) {
+        document.addEventListener("DOMContentLoaded", init);
+    ///  }
+
+
+</script>
+<input type="text" id="fen" name="fen" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq" spellcheck="false">
+<input type="button" id="bSetPos" onmouseenter="SetStyle(&#39;bSetPos&#39;, &#39;button_hover&#39;);return false;" onmouseleave="SetStyle(&#39;bSetPos&#39;, &#39;button_normal&#39;);return false;" onmousedown="SetStyle(&#39;bSetPos&#39;, &#39;button_down&#39;);return false;" onmouseup="SetStyle(&#39;bSetPos&#39;, &#39;button_hover&#39;);return false;" name="bSetPos" value="Set FEN" class="button_normal">
+<input type="button" id="bClear" onmouseenter="SetStyle(&#39;bClear&#39;, &#39;button_hover&#39;);return false;" onmouseleave="SetStyle(&#39;bClear&#39;, &#39;button_normal&#39;);return false;" onmousedown="SetStyle(&#39;bClear&#39;, &#39;button_down&#39;);return false;" onmouseup="SetStyle(&#39;bClear&#39;, &#39;button_hover&#39;);return false;" name="bClear" value="Clear" class="button_normal">
+<input type="button" id="bStart" onmouseenter="SetStyle(&#39;bStart&#39;, &#39;button_hover&#39;);return false;" onmouseleave="SetStyle(&#39;bStart&#39;, &#39;button_normal&#39;);return false;" onmousedown="SetStyle(&#39;bStart&#39;, &#39;button_down&#39;);return false;" onmouseup="SetStyle(&#39;bStart&#39;, &#39;button_hover&#39;);return false;" name="bStart" value="Start Pos" class="button_normal">
+<div id="wb_Text3">
+<h6 class="Text_BIG">FEN:</h6></div>
+<input type="button" id="bCalc" onmouseenter="SetStyle(&#39;bCalc&#39;, &#39;button_green_hover&#39;);return false;" onmouseleave="SetStyle(&#39;bCalc&#39;, &#39;button_green&#39;);return false;" onmousedown="SetStyle(&#39;bCalc&#39;, &#39;button_green_down&#39;);return false;" onmouseup="SetStyle(&#39;bCalc&#39;, &#39;button_green_hover&#39;);return false;" name="bCalc" value="Calculate position" class="button_green">
+<div id="wb_Shape1">
+<img src="./assets/img0142.png" id="Shape1" alt=""></div>
+<div id="wb_rWhite">
+<input type="radio" id="rWhite" name="rSide" value="1" checked=""><label for="rWhite"></label></div>
+<div id="wb_Text4">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">White to move</span></div>
+<div id="wb_Text5">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">Black to move</span></div>
+<div id="wb_rBlack">
+<input type="radio" id="rBlack" name="rSide" value="2"><label for="rBlack"></label></div>
+<div id="wb_Shape2">
+<img src="./assets/img0143.png" id="Shape2" alt=""></div>
+<div id="wb_cWK">
+<input type="checkbox" id="cWK" name="cWK" value="on" checked=""><label for="cWK"></label></div>
+<div id="wb_Text7">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">White O-O</span></div>
+<div id="wb_Text8">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">Black O-O</span></div>
+<div id="wb_cBK">
+<input type="checkbox" id="cBK" name="cBK" value="on" checked=""><label for="cBK"></label></div>
+<div id="wb_Text6">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">White O-O-O</span></div>
+<div id="wb_cWQ">
+<input type="checkbox" id="cWQ" name="cWQ" value="on" checked=""><label for="cWQ"></label></div>
+<div id="wb_cBQ">
+<input type="checkbox" id="cBQ" name="cBQ" value="on" checked=""><label for="cBQ"></label></div>
+<div id="wb_Text9">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">Black O-O-O</span></div>
+<div id="wb_Shape3">
+<img src="./assets/img0144.png" id="Shape3" alt=""></div>
+<div id="wb_Text10">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">Show move</span></div>
+<div id="wb_RadioButton1">
+<input type="radio" id="RadioButton1" name="rMode" value="1" checked=""><label for="RadioButton1"></label></div>
+<div id="wb_RadioButton2">
+<input type="radio" id="RadioButton2" name="rMode" value="2"><label for="RadioButton2"></label></div>
+<div id="wb_Text11">
+<span style="color:#FFFFFF;font-family:&#39;Trebuchet MS&#39;;font-size:16px;">Make move</span></div>
+<div id="wb_Shape4">
+<img src="./assets/img0145.png" id="Shape4" alt=""></div>
+<label for="" id="lBestmove">Best Move:</label>
+<input type="text" id="bBest" name="bBest" value="" spellcheck="false">
+<label for="" id="Label1">Score:</label>
+<input type="text" id="bScore" name="bBest" value="" spellcheck="false">
+<input type="text" id="bDepth" name="bBest" value="" spellcheck="false">
+<label for="" id="Label2">Depth:</label>
+<div id="wb_Shape5">
+<img src="./assets/img0146.png" id="Shape5" alt=""></div>
+<label for="" id="Label3">Time to think (seconds):</label>
+<input type="text" id="bTime" name="bTime" value="1" maxlength="2" spellcheck="false">
+<input type="button" id="bFlip" onmouseenter="SetStyle(&#39;bFlip&#39;, &#39;button_hover&#39;);return false;" onmouseleave="SetStyle(&#39;bFlip&#39;, &#39;button_normal&#39;);return false;" onmousedown="SetStyle(&#39;bFlip&#39;, &#39;button_down&#39;);return false;" onmouseup="SetStyle(&#39;bFlip&#39;, &#39;button_hover&#39;);return false;" name="bFlip" value="Flip" class="button_normal">
+<div id="bProgress" role="progressbar" aria-valuemin="0" class="ui-progressbar ui-corner-all ui-widget ui-widget-content" aria-valuemax="100" aria-valuenow="50">
+<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: 50%;"></div></div>
+<div id="bTimer" role="progressbar" aria-valuemin="0" class="ui-progressbar ui-corner-all ui-widget ui-widget-content" aria-valuemax="100" aria-valuenow="1">
+<div class="ui-progressbar-value ui-corner-left ui-widget-header" style="width: 1%;"></div></div>
+<div id="wb_Shape6">
+<img src="./assets/img0147.png" id="Shape6" alt=""></div>
+<label for="" id="Label4">PV:</label>
+<input type="text" id="bPV" name="bBest" value="" spellcheck="false">
+<div id="wb_Text14">
+
+<script>
+$('#bFlip').on('click', function () {
+  
+  ClearBoxes();
+  board.flip();
+  updateStatus();
+  ChangeTerm();
+  SetProgress(100 - cur_prog); 
+
+  });
+
+
+$('#bSetPos').on('click', function () {
+  
+  ClearBoxes();
+  board.position($('#fen'). val());
+  updateStatus();
+
+  });
+
+$('#bClear').on('click', function () {
+
+  ClearBoxes(); 
+  
+  SetProgress(50); 
+
+  $('#cWK').prop('checked',false);
+  $('#cBK').prop('checked',false);
+  $('#cWQ').prop('checked',false);
+  $('#cBQ').prop('checked',false);
+
+  board.clear();
+  updateStatus();
+
+  });
+
+$('#bStart').on('click', function () {
+
+ClearBoxes();
+
+SetProgress(50);
+
+$('#rWhite').prop('checked',true);
+$('#cWK').prop('checked',true);
+$('#cBK').prop('checked',true);
+$('#cWQ').prop('checked',true);
+$('#cBQ').prop('checked',true);
+
+  board.start();
+  updateStatus();
+
+  });
+
+$('#cWK').on('click', function () {
+updateStatus();
+});
+$('#cBK').on('click', function () {
+updateStatus();
+});
+$('#cWQ').on('click', function () {
+updateStatus();
+});
+$('#cBQ').on('click', function () {
+updateStatus();
+});
+$('#rWhite').on('click', function () {
+updateStatus();
+});
+$('#rBlack').on('click', function () {
+updateStatus();
+});
+
+</script>
+</body></html>
